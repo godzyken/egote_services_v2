@@ -4,11 +4,13 @@ import 'package:go_router/go_router.dart';
 import '../../features/chantier/chantier_module.dart';
 import '../../features/compta/presentation/pages/compta_finance_screen.dart';
 import '../../features/leads/presentation/pages/leads_screen.dart';
+import '../../features/live/presentation/screens/live_world_screen.dart';
 import 'app_module.dart';
 
 /// Registry of all ecosystem modules for the Construction 4.0 Mosaic Hub
 class EcosystemRegistry {
   static List<AppModule> get modules => [
+    EgoteLiveModule(),
     ChantierModule(),
     LeadsModule(),
     ArtisansModule(),
@@ -205,4 +207,40 @@ class OutilsModule extends AppModule {
 
   @override
   List<RouteBase> get routes => [];
+}
+
+class EgoteLiveModule extends AppModule {
+  @override
+  String get id => 'egote_live';
+
+  @override
+  String get name => 'Egote Live World';
+
+  @override
+  String get description =>
+      'Collaboration temps réel, jumeau numérique et espace 3D';
+
+  @override
+  IconData get icon => Icons.hub;
+
+  @override
+  Color get accentColor => Colors.deepOrange;
+
+  @override
+  int get sortOrder => 1;
+
+  @override
+  bool get isPinnedByDefault => true;
+
+  @override
+  String get initialRoute => '/live-world';
+
+  @override
+  List<RouteBase> get routes => [
+    GoRoute(
+      path: '/live-world',
+      name: 'live_world',
+      builder: (context, state) => const LiveWorldScreen(),
+    ),
+  ];
 }
