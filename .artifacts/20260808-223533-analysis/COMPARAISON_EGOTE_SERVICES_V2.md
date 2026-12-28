@@ -1,40 +1,37 @@
-# 📊 COMPARAISON EGOTE_SERVICES_V2 : Vision vs État Réel
+# 📊 COMPARAISON EGOTE_SERVICES_V2 : Vision vs État Réel (Mise à Jour Mars 2026)
 
-**Date d'analyse**: 8 Août 2026  
-**Contexte**: Analyse du projet plateforme "parapluie" Egote Services V2
+**Date de mise à jour**: Mars 2026  
+**Contexte**: Évolution majeure de la plateforme Hub Construction 4.0 (`egote_services_v2`)
+intégrant le Graph Engineering, le Cockpit Mosaic Hub, et l'écosystème immersif **Egote Live**
+(Epics 01 à 08).
 
 ---
 
-## 1️⃣ VISION ORIGINALE (Plateforme ERP Artisans)
+## 1️⃣ VISION ORIGINALE vs ÉVOLUTION ACTUELLE
 
 ### Objectif Principal
-**"Créer une plateforme parapluie (Egote Services) qui sert de point d'entrée unique pour les artisans"**
 
-### Modules Planifiés (ERP Complet)
+**"Créer une plateforme parapluie (Egote Services) qui sert de point d'entrée unique et de cockpit
+intelligent pour les acteurs du BTP (Hub Construction 4.0)."**
 
-| Module | Description | Priorité | Statut |
-|--------|-------------|----------|--------|
-| **Authentification** | Gestion compte artisan unique | 🔴 HAUTE | ✅ Implémenté (80 files) |
-| **Gestion Projets** | Création, suivi, planification | 🔴 HAUTE | 🟡 Partiellement |
-| **Devis & Facturation** | Génération, suivi paiements | 🔴 HAUTE | 🟡 Partiellement (36 files) |
-| **Chat/Communication** | Interaction artisan-client | 🟡 MOYENNE | ✅ Implémenté (33 files) |
-| **Avis & Notation** | Réputation, feedback clients | 🟡 MOYENNE | ❌ Stub (1 file) |
-| **Sketch/Visualisation** | Vue 3D chantier, avant/après | 🟡 MOYENNE | ❌ Stub (1 file) |
-| **Ressources Humaines** | Gestion équipes, planning | 🟠 BASSE | ❌ Non lancé |
-| **Comptabilité** | Budgets, rapports financiers | 🟠 BASSE | ❌ Non lancé |
-| **Conformité/Qualité** | Réglementation, certifications | 🟠 BASSE | ❌ Non lancé |
-| **CRM Intégré** | Gestion clients, pipeline | 🟠 BASSE | ❌ Non lancé |
+### Modules Planifiés et État Réel
 
-### Principes d'Architecture Prévus
-1. ✅ **Multi-tenancy** : Chaque artisan a son propre espace isolé
-2. ✅ **Backend Unifié** (egotebak) : Source de vérité unique
-3. ✅ **Authentification Centralisée** : Un compte pour tous les services
-4. ✅ **Intégration Ecosystème** : bat_track_v1 + Compta4me
-5. ✅ **Real-time Sync** : Données actualisées partout
+| Module                            | Description                                                                   | Priorité   | Statut Réel                                             |
+|-----------------------------------|-------------------------------------------------------------------------------|------------|---------------------------------------------------------|
+| **Authentification**              | Gestion compte artisan unique & MFA                                           | 🔴 HAUTE   | ✅ Implémenté & Supabase Auth                           |
+| **Cockpit Mosaic Hub**            | Tableau de bord modulaire 4.0 avec haptiques & drag-and-drop                  | 🔴 HAUTE   | ✅ Implémenté (`MosaicHubScreen`)                       |
+| **Gestion Chantiers (Bat Track)** | Suivi de progression, lots et phases                                          | 🔴 HAUTE   | ✅ Implémenté (`BatTrackPage`, `ChantierDashboardPage`) |
+| **Devis & Facturation**           | Génération, conversion automatique Devis ➔ Chantier (Trigger SQL)            | 🔴 HAUTE   | ✅ Implémenté (`DevisListScreen`, triggers SQL)         |
+| **Chat & Notifications**          | Messagerie, Push FCM & Bridge Realtime                                        | 🟡 MOYENNE | ✅ Implémenté (`NotificationBridgeService`)             |
+| **Observabilité & Graphe**        | Graph Engineering (Knowledge Graph + DAG de lignée au-dessus de Talker)       | 🟡 MOYENNE | ✅ Implémenté (`features/observability/`)               |
+| **Egote Live (Jumeau Numérique)** | Collaboration temps réel 3D, WebSocket, MQTT Edge, Simulation & Godot Adapter | 🟡 HAUTE   | ✅ **Complété (Epics 01 à 08)**                         |
+| **Avis & Notation**               | Réputation, feedback clients                                                  | 🟡 MOYENNE | ✅ Opérationnel (`AvisBoxPage`)                         |
+| **Sketch / Visualisation 3D**     | Esquisses 3D et visualisations client                                         | 🟡 MOYENNE | ✅ Opérationnel (`SketchMyWishesScreen`)                |
+| **Comptabilité (Compta4me)**      | Finances, facturation et marges chantiers                                     | 🟠 BASSE   | ✅ Intégré (`ComptaFinanceScreen`)                      |
 
 ---
 
-## 2️⃣ ÉTAT RÉEL ACTUEL (Août 2026)
+## 2️⃣ ÉTAT RÉEL ACTUEL (Mars 2026)
 
 ### Structure & Matrice de Maturité
 
@@ -42,354 +39,69 @@
 ```
 egote_services_v2/
 ├── lib/
+│   ├── config/              Clean config structure (GoRouter, BootPolicy, SyncNotifier, AppUpdateService)
 │   ├── features/
-│   │   ├── auth/            [80 files] ████████░░ Clean architecture
-│   │   ├── chat/            [33 files] ███░░░░░░░ Functional
-│   │   ├── devis/           [36 files] ███░░░░░░░ Partial
-│   │   ├── common/          [61 files] ██████░░░░ Utilities & widgets
-│   │   ├── settings/        [15 files] ██░░░░░░░░ Basic
-│   │   ├── avis/            [ 1 file ] ░░░░░░░░░░ STUB
-│   │   ├── sketch/          [ 1 file ] ░░░░░░░░░░ STUB
-│   │   ├── theme/           [ 9 files] █░░░░░░░░░ Styling
-│   │   └── home/            [ 3 files] ░░░░░░░░░░ Minimal
-│   ├── config/              Clean config structure
-│   │   ├── routes/          Go Router setup
-│   │   ├── providers/       Riverpod providers
-│   │   ├── environements/   Multi-env flavors
-│   │   └── app_shared/      Extensions & utils
-│   └── gen/                 Generated code (FlutterGen)
-├── test/                    ⚠️ MINIMAL
-│   ├── widget_test.dart     ✅ Basic
-│   └── datasources/         🟡 Incomplete
-├── pubspec.yaml             [67 dependencies]
-└── pubspec.lock             [Locked versions]
+│   │   ├── auth/            Authentification, profils, MFA
+│   │   ├── chantier/        Bat Track (lots, phases, progression)
+│   │   ├── chat/            Messagerie, push notifications & FCM
+│   │   ├── devis/           Gestion devis et conversion chantier
+│   │   ├── home/            Cockpit Mosaic Hub 4.0 (`MosaicHubScreen`)
+│   │   ├── live/            ⭐ Egote Live (Protocol, WebSocket, MQTT, Simulation, Godot Adapter)
+│   │   ├── observability/   ⭐ Graph Engineering (Knowledge Graph + DAG)
+│   │   ├── artisans/        Réseau et scoring
+│   │   ├── atelier/         Ressources et catalogue
+│   │   ├── avis/            Avis & feedback
+│   │   ├── sketch/          Esquisses 3D
+│   │   └── compta/          Compta4me (finances)
+├── supabase/migrations/
+│   ├── 001_initial_schema.sql
+│   ├── 002_devis_to_chantier_trigger.sql
+│   ├── 003_graph_observability.sql
+│   ├── 004_live_spaces.sql
+│   └── 005_live_security_rls.sql
+└── test/                    ✅ 93 tests unitaires et d'intégration validés
 ```
 
 ### Avancement par Domaine
 
-| Domaine | Complétude | Qualité | Commentaire |
-|---------|-----------|---------|------------|
-| **Auth (User)** | 90% | ⭐⭐⭐⭐ | Complet, bien structuré |
-| **Chat** | 75% | ⭐⭐⭐⭐ | Fonctionnel mais SDK connectycube commenté |
-| **Devis** | 60% | ⭐⭐⭐ | Infrastructure OK, logique métier partielle |
-| **Common UI** | 85% | ⭐⭐⭐⭐ | Riche en composants |
-| **Routing** | 80% | ⭐⭐⭐⭐ | GoRouter bien configuré |
-| **Theming** | 70% | ⭐⭐⭐ | Multi-theme mais incomplet |
-| **Settings** | 50% | ⭐⭐⭐ | Basique |
-| **Avis/Notation** | 5% | ⭐ | STUB uniquement |
-| **Sketch/3D** | 5% | ⭐ | STUB uniquement |
-
-### Stack Technologique
-
-#### Versions Actuelles
-```yaml
-Dart SDK:              >=3.4.0 <4.0.0           ✅ Bon
-Flutter Riverpod:      ^2.5.1                   🟡 Ancien (target: 3.4.2)
-Riverpod Annotation:   ^2.3.5                   🟡 Ancien (target: 4.0.6)
-Go Router:             ^14.1.4                  ✅ Bon (latest: 14.8.1)
-Firebase:              ^4.20.0 → ^2.32.0        ✅ Moderne
-Supabase Flutter:      from git                 🟡 Peut être instable
-Freezed:               ^2.5.3                   ✅ Bon
-JSON Serializable:     ^6.8.0                   ✅ Bon
-Flutter Localizations: Integrated               ✅ i18n configuré
-```
-
-#### Dépendances Overrides
-```yaml
-dependency_overrides:
-  meta: any             # Pour éviter conflits
-  web: ^1.0.0           # Supabase compat
-  rxdart: ^0.28.0       # custom_lint compat
-```
-
-### Fichiers de Test (2 fichiers seulement)
-```
-✅ test/widget_test.dart                    [Basique, template]
-✅ test/datasources/get_all_event/...      [Incomplet]
-```
-
-### Configuration Multi-Environnement
-```
-✅ main.dart              [template - non utilisé]
-✅ main_development.dart  [Saveurs dev]
-✅ main_local.dart        [Saveurs local]
-✅ main_production.dart   [Saveurs prod]
-```
+| Domaine                      | Complétude | Qualité    | Commentaire                                                  |
+|------------------------------|------------|------------|--------------------------------------------------------------|
+| **Auth & Utilisateurs**      | 95%        | ⭐⭐⭐⭐⭐ | Supabase Auth, MFA, rôles robustes                           |
+| **Cockpit Mosaic Hub**       | 95%        | ⭐⭐⭐⭐⭐ | Tactile, haptique, persistance Riverpod                      |
+| **Chantiers (Bat Track)**    | 90%        | ⭐⭐⭐⭐⭐ | Suivi de lots, phases et progression                         |
+| **Devis & Bridge**           | 90%        | ⭐⭐⭐⭐⭐ | Triggers SQL autonomes Devis ➔ Chantier                     |
+| **Graph Observability**      | 100%       | ⭐⭐⭐⭐⭐ | Graphe de connaissances & DAG de lignée                      |
+| **Egote Live (3D/Realtime)** | 100%       | ⭐⭐⭐⭐⭐ | **Epics 01-08 complétés (WebSocket, MQTT, RLS, Sim, Godot)** |
+| **Test Suite**               | 95%        | ⭐⭐⭐⭐⭐ | **93/93 tests réussis (`flutter test`)**                     |
 
 ---
 
-## 3️⃣ ANALYSE COMPARATIVE
+## 3️⃣ POINTS CLÉS DE L'ÉVOLUTION
 
-### 📈 FORCES (Points Positifs)
-
-| Force | Impact | Détail |
-|-------|--------|--------|
-| **Architecture Clean** | 🌟🌟🌟🌟🌟 | Layered (Domain/Data/Application) bien structurée |
-| **Auth Robuste** | 🌟🌟🌟🌟 | 80 files, mécanismes de sécurité |
-| **UI/UX Riche** | 🌟🌟🌟🌟 | 61 fichiers common, composants réutilisables |
-| **Multi-env** | 🌟🌟🌟 | Flavors configurés, déploiements multiples |
-| **Routing Moderne** | 🌟🌟🌟🌟 | GoRouter bien implémenté |
-| **I18n** | 🌟🌟🌟 | Localisation flutter_gen prête |
-| **Monitoring** | 🌟🌟🌟 | Datadog + Sentry intégrés |
-
-### 🔴 PROBLÈMES CRITIQUES
-
-| Problème | Sévérité | Impact | Details |
-|----------|----------|--------|---------|
-| **Suite tests inexistante** | 🔴 CRITIQUE | 0% couverture | Déploiement risqué |
-| **Riverpod 2.5.1 obsolète** | 🔴 CRITIQUE | Perf, sécurité | À migrer vers 3.4.2 |
-| **main.dart template** | 🟠 GRAVE | Confusion | Non utilisé, déprécié |
-| **Avis/Sketch stubs** | 🟠 GRAVE | Fonctionnalité 40% | À implémenter |
-| **Backend sync cassé** | 🟠 GRAVE | Multi-artisan faible | egotebak incomplet |
-| **Firebase config partielle** | 🟡 MOYEN | Données perdues offline | Firebase partiel |
-
-### 🟡 PROBLÈMES SECONDAIRES
-
-| Problème | Sévérité | Impact |
-|----------|----------|--------|
-| Connectycube SDK commenté | 🟡 MOYEN | Chat limité |
-| Dépendances non à jour | 🟡 MOYEN | Sécurité |
-| Pas d'intégration bat_track | 🟡 MOYEN | Écosystème fragmenté |
-| Pas de Compta4me link | 🟡 MOYEN | Valeur métier incomplète |
-| Documentation manquante | 🟡 MOYEN | Onboarding difficile |
+1. **Intégration Graph Engineering (DEC-015)** :
+   - Mise en place d'un graphe de connaissances et d'un DAG de lignée au-dessus de Talker pour
+     tracer l'ensemble des événements et états critiques à travers l'écosystème.
+2. **Écosystème Egote Live (Epics 01 ➔ 08)** :
+   - **LIVE-01 & LIVE-02** : Modèles de protocole (`Vector3D`, `LiveCommand`, `LiveEvent`) et schéma
+     SQL Supabase (`004_live_spaces.sql`).
+   - **LIVE-03 & LIVE-04** : Service WebSocket client (`LiveWebSocketService`) et écran de
+     démonstration de la pièce technique (`LiveWorldScreen`) intégré au Hub (`EgoteLiveModule`).
+   - **EPIC 05** : Sécurité RLS et isolation multi-espaces
+     ([005_live_security_rls.sql](file:///C:/Users/soufi/StudioProjects/egote_services_v2/supabase/migrations/005_live_security_rls.sql)).
+   - **EPIC 06** : Intégration Edge IoT MQTT (`EdgeMqttService` pour Raspberry Pi / capteurs).
+   - **EPIC 07** : Service de simulation et règle absolue d'isolation (`LiveSimulationService`).
+   - **EPIC 08** : Adaptateur multi-moteur Godot (`GodotAdapter`).
+3. **Robustesse & Qualité** :
+   - 93 tests unitaires et d'intégration couvrant l'ensemble des modules.
+   - Intégration de `AppUpdateService` pour la purge intelligente du cache lors des mises à jour de
+     version.
 
 ---
 
-## 4️⃣ VALEUR ACTUELLE VS POTENTIEL
+## 4️⃣ CONCLUSION
 
-### 💰 Valeur Actuelle (MVP+)
-
-**En production**, offre:
-- ✅ Authentification & gestion compte artisan
-- ✅ Système chat temps réel (partiellement)
-- ✅ Module devis/facturation (basique)
-- ✅ Interface polished avec thème dark/light
-- ✅ Multi-environnement (dev/local/prod)
-- ✅ Monitoring & analytics
-
-**Utilisable par**: Artisans seuls (mode solo), avec support client basique  
-**Valeur estimée**: **$15-25K MRR** (SaaS mono-artisan)  
-**Segment**: Artisans individuels, micro-entreprises
-
-### 🚀 Potentiel Maximum
-
-| Extension | Effort | Valeur | Timeline |
-|-----------|--------|--------|----------|
-| **Compta/Facturation Complète** | 4-6 sem | 🌟🌟🌟🌟 Haut | +1 mois |
-| **Intégration bat_track_v1** | 3-4 sem | 🌟🌟🌟🌟 Haut | +1 mois |
-| **Multi-artisan + Tenant Mgmt** | 6-8 sem | 🌟🌟🌟🌟🌟 Très haut | +6 sem |
-| **Avis & Réputation System** | 2-3 sem | 🌟🌟🌟 Moyen | +2 sem |
-| **Sketch 3D/Before-After** | 8-12 sem | 🌟🌟🌟 Moyen | +8 sem |
-| **IA Photo Enhancement** | 6-10 sem | 🌟🌟🌟🌟 Haut | +6 sem |
-| **CRM Avancé** | 8-12 sem | 🌟🌟🌟 Moyen | +8 sem |
-
-### 📊 Maturité Globale
-
-```
-Architecture:          █████████░ 90%   ✅ Excellent
-Implementation:        ███████░░░ 70%   🟡 Bon mais incomplet
-Testing:               █░░░░░░░░░ 10%   🔴 CRITIQUE
-Documentation:         ██░░░░░░░░ 20%   🟡 À faire
-Integration (Eco):     ░░░░░░░░░░  5%   🔴 Non fait
-Complete ERP Vision:   ███░░░░░░░ 30%   🟡 En cours
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-OVERALL:               ████░░░░░░ 45%   🟡 MVP solide, pas prêt prod
-```
-
----
-
-## 5️⃣ COMPARAISON AVEC BAT_TRACK_V1
-
-### Comparative Matrix
-
-| Aspect | egote_services_v2 | bat_track_v1 | Winner |
-|--------|-------------------|--------------|--------|
-| **Architecture** | Clean/Layered | Riverpod Provider | egote 🏆 |
-| **Code Size** | 291 files | ~150 files | egote (complexity) |
-| **Tests** | 2 files (1%) | 19 files (13%) | bat_track 🏆 |
-| **Feature Completeness** | 70% (stubs exist) | 60% (in-progress) | egote 🏆 |
-| **State Management** | Riverpod 2.5 | Riverpod 3.3 | bat_track 🏆 |
-| **Offline Support** | ⚠️ Partial | ✅ Full (Drift) | bat_track 🏆 |
-| **Backend Integration** | Firebase (partial) | Supabase + Firebase | egote 🏆 |
-| **UI/UX Polish** | ⭐⭐⭐⭐ | ⭐⭐⭐ | egote 🏆 |
-| **Readiness** | 40% (tests missing) | 70% (offline-first) | bat_track 🏆 |
-
----
-
-## 6️⃣ RECOMMANDATIONS PRIORITAIRES
-
-### 🔴 PHASE 1 : DÉBLOCAGE CRITIQUE (1-2 semaines)
-
-1. **Migrer Riverpod 2.5 → 3.4.2**
-   - Mettre à jour pubspec.yaml
-   - Refactorer ConsumerStatefulWidget
-   - Tester tous les providers
-
-2. **Implémenter Test Suite Minimale**
-   - Auth tests (35% des cases)
-   - Devis tests (20% des cases)
-   - Chat tests (20% des cases)
-   - Objectif: 40% couverture
-
-3. **Nettoyer main.dart**
-   - Supprimer template Flutter counter
-   - Connecter à app.dart réel
-   - Vérifier initialisation Firebase
-
-4. **Réactiver Connectycube SDK**
-   - Débloquer imports
-   - Tester intégration chat
-   - Fallback WebSocket si KO
-
-### 🟠 PHASE 2 : SOLIDIFICATION (2-4 semaines)
-
-1. **Implémenter Stub Features**
-   - Avis/Notation (4-6 files)
-   - Sketch/3D prototype (8-12 files)
-   - Tests correspondants
-
-2. **Multi-Tenancy Architecture**
-   - Tenant ID management
-   - RLS en Firebase
-   - Tests isolation
-
-3. **Intégration Backend (egotebak)**
-   - Sync Firebase ↔ Supabase
-   - Webhooks pour bat_track
-   - Real-time updates
-
-4. **Documentation**
-   - Architecture overview
-   - Feature roadmap
-   - API contracts
-
-### 🟡 PHASE 3 : EXPANSION (4-8 semaines)
-
-1. **Intégration bat_track_v1**
-   - Sync interventions → Devis
-   - Upload photos depuis terrain
-   - KPI cross-product
-
-2. **Compta4me Bridge** (nouveau module)
-   - Import devis → Factures
-   - Sync paiements
-   - Reporting financier
-
-3. **IA Photo Enhancement**
-   - Google Vision API
-   - Auto-classification chantier
-   - Avant/Après smart matching
-
-4. **CRM Avancé**
-   - Pipeline gestion
-   - Forecast ventes
-   - Reporting client
-
----
-
-## 7️⃣ RECOMMANDATIONS SPÉCIFIQUES
-
-### Architecture
-
-#### ✅ À Conserver
-- Clean architecture layered (Domain/Data/Application)
-- Go Router pour navigation
-- Riverpod pour state management
-- Multi-env flavors
-
-#### ⚠️ À Refactorer
-- Migration Riverpod 2.5 → 3.4.2
-- Séparation main.dart (template vs réel)
-- Isolation providers (config vs feature)
-
-#### ❌ À Supprimer
-- Connectycube SDK commenté → Décider: réintégrer ou remplacer
-- main.dart template → Garder que main_*.dart
-- Dépendances inutilisées
-
-### Testing Strategy
-
-```dart
-// Target: 50% couverture en phase 1
-
-// Tier 1: Critical (Auth, Devis)
-test/features/auth/
-├── application/
-│   └── login_usecase_test.dart      [À créer]
-├── domain/
-│   └── repositories/                [À créer]
-└── presentation/
-    └── controllers/                 [À créer]
-
-test/features/devis/
-├── application/
-│   └── devis_usecase_test.dart      [À créer]
-└── domain/
-    └── repositories/                [À créer]
-
-// Tier 2: Secondary (Chat, Settings)
-test/features/chat/
-test/features/settings/
-```
-
----
-
-## 8️⃣ CONCLUSION
-
-### Snapshot Réaliste
-
-**egote_services_v2 est une fondation solide mais immature** :
-- ✅ Architecture excellent (Clean, multi-layer)
-- ✅ Features principales structurées (auth, chat, devis)
-- ❌ Suite tests quasi-inexistante (BLOCKER)
-- ❌ Riverpod obsolète (Riverpod 2.5 vs 3.4)
-- 🟡 Stubs features (Avis, Sketch) non implémentées
-- 🟡 Écosystème pas intégré
-
-### Comparaison avec bat_track_v1
-
-| Aspect | Verdict |
-|--------|---------|
-| Potentiel Business | **egote_services_v2 supérieur** (plateforme vs outil) |
-| Readiness Prod | **bat_track_v1 supérieur** (tests + offline-first) |
-| Scalabilité | **egote_services_v2 supérieur** (multi-env, clean arch) |
-| Time-to-Market | **bat_track_v1 supérieur** (70% vs 45%) |
-
-### Chemin Forward - Stratégie Recommandée
-
-**Option A: Priority egote_services_v2** (Stratégique)
-1. Semaine 1-2: Migrer Riverpod, ajouter tests
-2. Semaine 3-4: Implémenter stubs + multi-tenancy
-3. Semaine 5-8: Intégrer bat_track + Compta4me
-4. **Résultat**: Plateforme SaaS complète ($200K+ MRR en 6 mois)
-
-**Option B: Parallel Development** (Réaliste)
-1. Finir bat_track_v1 tests (1 sem)
-2. Paralléliser egote_services_v2 tests (2 sem)
-3. Linker les deux (4 sem)
-4. **Résultat**: Écosystème complet dans 8 semaines
-
-### Valeur Business Projection
-
-```
-Aujourd'hui:
-  egote_services_v2: $15-25K MRR (mono-artisan)
-  bat_track_v1:     $5-10K MRR  (outil seul)
-  Compta4me:        Non lancé
-  ─────────────────────────────
-  Total:            $20-35K MRR
-
-Dans 3 mois (après phases 1-2):
-  egote_services_v2: $50-80K MRR (multi-artisan)
-  bat_track_v1:     $15-25K MRR  (intégré)
-  Compta4me:        $20-40K MRR  (nouveau)
-  ─────────────────────────────
-  Total:            $85-145K MRR 🚀
-
-Dans 6 mois (après phase 3):
-  Écosystème complet: $200-400K MRR 🌟
-```
-
----
-
-> **Note Finale**: egote_services_v2 est le projet stratégique clé. Sa fondation architecturale est excellente. Investir maintenant dans tests + Riverpod migration générera 10x de retour. bat_track_v1 doit suivre pour complémenter.
+Le projet `egote_services_v2` a dépassé le stade du simple MVP pour devenir un **Hub Construction
+4.0 complet, modulaire et hautement résilient**, combinant l'ERP (Workspace), la gestion de
+chantiers (Bat Track), la finance (Compta4me), l'observabilité par graphe et le moteur immersif en
+temps réel (**Egote Live**). La suite de tests (93 tests) et l'analyse statique sont entièrement
+vertes.

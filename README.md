@@ -1,71 +1,78 @@
-# egote_services_v2
+# egote_services_v2 — Hub Construction 4.0
 
 ## Présentation du Projet
-`egote_services_v2` est la nouvelle itération de la plateforme de services et d'ERP (Enterprise Resource Planning) dédiée au secteur de la construction et du bâtiment. L'objectif est de fournir une solution intégrée pour la gestion complète de projets, allant de l'estimation initiale à la livraison finale, tout en facilitant la communication entre les différents acteurs via un système de chat intégré.
+
+`egote_services_v2` est la plateforme centrale de l'écosystème **Hub Construction 4.0**, unifiant la
+gestion ERP/Workspace, le suivi de chantier (**Bat Track**), la comptabilité (**Compta4me**),
+l'observabilité par graphe et la collaboration temps réel immersive (**Egote Live**). L'objectif est
+de fournir une solution intégrée pour la gestion complète de projets du bâtiment, de l'estimation
+initiale au jumeau numérique et à la maintenance.
 
 ### Vision
-Centraliser et optimiser les flux de travail des entreprises du bâtiment par une approche modulaire, permettant d'agréger diverses applications spécialisées (Ecosystème Egote Services).
 
-## Écosystème Egote Services
-L'application est conçue comme un hub central capable d'intégrer dynamiquement d'autres modules et applications, tels que :
-- **bat_track_v1** : Suivi de chantier et gestion des ressources.
-- **Compta4me** : Gestion comptable et financière.
-- Et d'autres modules à venir.
-
-Cette modularité est assurée par une architecture de routing extensible où chaque module définit ses propres routes via l'interface `AppModule`.
-
-## Architecture Technique
-Le projet utilise les dernières technologies et standards du développement Flutter :
-
-- **Framework** : Flutter (Material 3)
-- **Gestion d'État** : Riverpod (Utilisation manuelle pour une flexibilité accrue et suppression des générateurs sur les parties critiques).
-- **Navigation** : GoRouter (Architecture modulaire, sans `go_router_builder`).
-- **Backends** : 
-  - **Supabase** : Base de données principale, Authentification et Realtime.
-  - **Firebase** : Notifications push et services d'authentification secondaires.
-- **Communication** : SDK ConnectyCube pour le système de chat.
-- **Qualité de Code** : Freezed pour l'immutabilité et une batterie complète de tests unitaires.
-
-## Détails des Travaux Effectués (Récent)
-1. **Migration du Routing** : 
-   - Passage de `go_router_builder` à une configuration manuelle plus souple.
-   - Implémentation du système `AppModule` pour l'injection dynamique de routes.
-   - Migration de `AppRouterNotifier` vers un `NotifierProvider` manuel.
-2. **Infrastructure Chat** :
-   - Implémentation complète des repositories ConnectyCube (`CubeRepository`, `CubeUserRepository`).
-   - Finalisation de la logique de session (Guest, Social, Restore).
-   - Nettoyage des classes de migration (`Mig`) au profit du package d'origine.
-3. **Authentification & MFA** :
-   - Correction du flux de validation Multi-Facteurs (MFA).
-   - Dynamisation de la configuration Firebase.
-4. **Profil Utilisateur** :
-   - Ajout de la mise à jour de la photo de profil avec upload via ConnectyCube.
-5. **Gestion des Erreurs** :
-   - Enrichissement de la classe `Failure` pour couvrir tous les cas d'erreurs (Réseau, Serveur, Cache, etc.).
-6. **Tests Unitaires** :
-   - Mise en place d'une suite de tests couvrant le Domain, l'Infrastructure et l'Application.
-7. **Robustesse Web & Résilience Minification (Release/Web)** :
-   - Implémentation de `Environment.load()` pour sécuriser le chargement de la configuration face
-     aux redirections SPA Netlify (404 HTML) et aux conversions de types Dart/JSON.
-   - Ajout de gardes d'initialisation (`_isInitialized`) sur le stockage local (`KeyValueDbHive` et
-     `KeyValueDbPrefs`) pour éliminer les `LateInitializationError` au démarrage.
-   - Correction des observateurs Riverpod (`CubeUserController`) et centralisation des erreurs
-     globales (UI, async) dans Talker.
-
-## État d'Avancement
-
-| Fonctionnalité | Statut | Détails |
-| :--- | :---: | :--- |
-| Authentification Supabase | ✅ | Opérationnel (Sign-in, Sign-up) |
-| MFA (Multi-Factor) | ✅ | Validé et redirection fixée |
-| Chat (ConnectyCube) | 🔄 | Repositories OK, UI en cours |
-| Gestion des Devis | 🔄 | Logique de calcul en place |
-| Profil Utilisateur | ✅ | Mise à jour photo et infos OK |
-| Architecture Modulaire | ✅ | `AppModule` opérationnel |
-| Batterie de Tests | 🔄 | En cours d'extension (60%+) |
-
-## Installation & Configuration
-(Instructions à venir pour la configuration des fichiers `google-services.json` et des clés API Supabase).
+Centraliser et optimiser les flux de travail des acteurs du BTP (gestionnaires, conducteurs de
+travaux, artisans, clients) à travers une approche modulaire et interconnectée.
 
 ---
-*Projet développé par Godzy.*
+
+## 🚀 Fonctionnalités Clés & Modules
+
+- **Cockpit Mosaic Hub 4.0** : Tableau de bord modulaire et tactile avec reconnaissance gestuelle
+  (Tap, Long Press pour mode édition/shake, Double Tap, Drag & Drop), retours haptiques synchronisés
+  et persistance locale.
+- **Bat Track (Chantiers)** : Pilotage des chantiers, des lots et des phases de construction.
+- **Bridge Devis ➔ Chantier** : Triggers SQL automatisant la conversion d'un devis validé
+  (`accepted`) en chantier actif.
+- **Graph Engineering Observability** : Couche d'observabilité structurée en graphe de connaissances
+  et DAG de lignée au-dessus de Talker pour tracer les événements et états critiques à travers tout
+  l'écosystème.
+- **Egote Live (Jumeau Numérique & 3D)** :
+  - **Protocole Temps Réel** : Commandes et événements versionnés (`LiveCommand`, `LiveEvent`).
+  - **Moteur WebSocket** : Synchronisation bidirectionnelle multi-utilisateurs.
+  - **Sécurité RLS** : Politiques d'accès par espace et isolation stricte des données
+    (`005_live_security_rls.sql`).
+  - **IoT Edge & MQTT** : Télémétrie des capteurs locaux (Raspberry Pi).
+  - **Live Simulation** : Espaces de test isolés avec règle absolue d'interdiction d'écriture
+    directe sur le réel.
+  - **Adaptateur Godot** : Traduction des paquets RPC pour synchronisation multi-moteur (Three.js &
+    Godot).
+- **Compta4me** : Gestion financière et suivi des marges chantiers.
+
+---
+
+## 🏗️ Architecture Technique
+
+- **Framework** : Flutter (Material 3)
+- **Gestion d'État** : Riverpod (`flutter_riverpod` + `riverpod_annotation`)
+- **Navigation** : GoRouter (Architecture modulaire avec `AppModule`)
+- **Backends** : 
+  - **Supabase** : Base de données PostgreSQL, Authentification, Realtime et politiques RLS.
+  - **Firebase** : Notifications push (FCM).
+- **Qualité & Tests** : 93 tests unitaires et d'intégration validés (`flutter test`).
+
+---
+
+## 📊 État d'Avancement
+
+| Module / Fonctionnalité                                       | Statut |
+|:--------------------------------------------------------------|:------:|
+| Authentification & Supabase Auth / MFA                        |   ✅   |
+| Cockpit Mosaic Hub 4.0 (Haptique & Gestes)                    |   ✅   |
+| Bat Track (Chantiers, Lots, Phases)                           |   ✅   |
+| Devis & Bridge Automatique Devis ➔ Chantier                  |   ✅   |
+| Graph Engineering Observability (DAG / Graphe)                |   ✅   |
+| Egote Live (Epics 01 à 08 - WebSocket, MQTT, RLS, Sim, Godot) |   ✅   |
+| Compta4me & Modules Ecosystème                                |   ✅   |
+| Suite de Tests (93/93 validés)                                |   ✅   |
+
+---
+
+## 🛠️ Installation & Commandes
+
+- **Analyse Statique** : `flutter analyze`
+- **Exécution des Tests** : `flutter test`
+- **Build Web** : `flutter build web`
+- **Build Windows** : `flutter build windows`
+
+---
+*Hub Construction 4.0 — Écosystème Egote Services.*

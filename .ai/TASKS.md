@@ -16,7 +16,8 @@
   routage GoRouter et navigation Cockpit/Chantier).
 - [x] Implémentation de la **Phase 4 : Graph Engineering Observability**
   (`lib/features/observability/`, entités Domain, `TalkerGraphSink`, `SupabaseGraphRepository`,
-  fournisseurs Riverpod, et migration SQL `003_graph_observability.sql`).
+  fournisseurs Riverpod, migration SQL `003_graph_observability.sql`, et tests unitaires
+  `graph_engineering_test.dart`).
 
 ## En cours
 
